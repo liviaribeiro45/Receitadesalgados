@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Receitas de Salgados Destacadas</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f2f2f2;
+    margin: 0; padding: 20px 15px;
+    color: #3e3e3e;
+  }
+  header {
+    text-align: center;
+    padding: 25px 15px 10px;
+    background: #A67C52; /* marrom claro */
+    color: white;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 0 auto 30px;
+    box-shadow: 0 4px 8px rgba(166,124,82,0.6);
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+  header p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1em;
+  }
+  .search-filter {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+  }
+  .search-filter input[type="search"] {
+    flex-grow: 1;
+    padding: 12px 40px 12px 14px;
+    font-size: 1em;
+    border-radius: 6px;
+    border: 2px solid #A67C52;
+    box-shadow: inset 1px 1px 4px #d9c4a6;
+    transition: border-color 0.3s ease;
+    position: relative;
+  }
+  .search-filter input[type="search"]:focus {
+    border-color: #C49E6C;
+    outline: none;
+    box-shadow: 0 0 8px #C49E6C;
+  }
+  .search-filter svg {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: #A67C52;
+    pointer-events: none;
+  }
+  .search-container {
+    position: relative;
+    flex: 1;
+  }
+  .search-filter select {
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 2px solid #A67C52;
+    font-size: 1em;
+    font-weight: 600;
+    color: #6c4a3e;
+    background-color: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+  .search-filter select:focus {
+    border-color: #C49E6C;
+    outline: none;
+    box-shadow: 0 0 8px #C49E6C;
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  article.recipe {
+    background: linear-gradient(135deg, #fff3e6, #ffe8d6);
+    border-radius: 12px;
+    padding: 20px 18px 28px;
+    box-shadow: 4px 8px 15px rgba(166,124,82,0.3);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+  }
+  article.recipe:hover {
+    transform: translateY(-6px);
+    box-shadow: 6px 12px 20px rgba(166,124,82,0.5);
+  }
+  article.recipe h2 {
+    margin: 0 0 6px 0;
+    font-weight: 900;
+    color: #6B4C29;
+    text-shadow: 1px 1px 3px #d9c4a6;
+  }
+  article.recipe .type {
+    font-weight: 600;
+    font-style: italic;
+    margin-bottom: 12px;
+    color: #8A6D45;
+  }
+  article.recipe button.toggle-btn {
+    margin-top: auto;
+    padding: 10px 0;
+    border: none;
+    background-color: #6B4C29;
+    color: white;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  article.recipe button.toggle-btn:hover {
+    background-color: #A67C52;
+  }
+  article.recipe .details {
+    margin-top: 18px;
+    color: #5D4326;
+    display: none;
+  }
+  article.recipe ul, article.recipe ol {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+  footer {
+    text-align: center;
+    margin: 40px auto 10px;
+    color: #8A6D45;
+    font-weight: 600;
+    max-width: 900px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Receitas de Salgados</h1>
+    <p>Encontre e prepare facilmente seus salgados favoritos!</p>
+  </header>
+
+  <section class="search-filter" role="search" aria-label="Busca e filtro de receitas">
+    <div class="search-container">
+      <input type="search" id="searchInput" placeholder="Buscar receitas de salgados..." aria-label="Buscar receitas de salgados" />
+      <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24">
+        <path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 001.48-5.34C15.25 5.01 12.24 2 8.63 2S2 5.01 2 8.63 5.01 15.25 8.63 15.25a6.471 6.471 0 005.34-1.48l.27.28v.79l5 4.99L20.49 19l-4.99-5zM8.63 13.25A4.62 4.62 0 014 8.63 4.62 4.62 0 018.63 4a4.62 4.62 0 014.63 4.63 4.62 4.62 0 01-4.63 4.62z"/>
+      </svg>
+    </div>
+    <select id="filterSelect" aria-label="Filtrar por tipo de salgado">
+      <option value="all">Todos os tipos</option>
+      <option value="frito">Frito</option>
+      <option value="assado">Assado</option>
+    </select>
+  </section>
+
+  <main id="recipesContainer" aria-live="polite" aria-relevant="all">
+    <article class="recipe" data-type="frito">
+      <h2>Coxinha de Frango</h2>
+      <div class="type">Tipo: Frito</div>
+      <button class="toggle-btn" aria-expanded="false" aria-controls="details1" onclick="toggleDetails(this)">Mostrar receita</button>
+      <div id="details1" class="details" role="region" aria-hidden="true">
+        <h3>Ingredientes</h3>
+        <ul>
+          <li>500g de peito de frango cozido e desfiado</li>
+          <li>1 cebola picada</li>
+          <li>2 xícaras de caldo de galinha</li>
+          <li>2 xícaras de farinha de trigo</li>
+          <li>2 colheres de sopa de manteiga</li>
+          <li>Sal, pimenta e cheiro-verde a gosto</li>
+          <li>Farinha de rosca para empanar</li>
+          <li>Óleo para fritar</li>
+        </ul>
+        <h3>Modo de Preparo</h3>
+        <ol>
+          <li>Refogue a cebola na manteiga, adicione o frango, sal, pimenta e cheiro-verde.</li>
+          <li>Acrescente o caldo de galinha e deixe ferver.</li>
+          <li>Adicione a farinha aos poucos até formar uma massa que desgrude da panela.</li>
+          <li>Deixe esfriar, molde as coxinhas, recheie com o frango, empane na farinha de rosca e frite até dourar.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="recipe" data-type="assado">
+      <h2>Empada de Frango</h2>
+      <div class="type">Tipo: Assado</div>
+      <button class="toggle-btn" aria-expanded="false" aria-controls="details2" onclick="toggleDetails(this)">Mostrar receita</button>
+      <div id="details2" class="details" role="region" aria-hidden="true">
+        <h3>Ingredientes</h3>
+        <ul>
+          <li>2 xícaras de farinha de trigo</li>
+          <li>150g de manteiga gelada</li>
+          <li>1 ovo</li>
+          <li>300g de frango desfiado</li>
+          <li>1 cebola picada</li>
+          <li>Sal, pimenta e cheiro-verde a gosto</li>
+          <li>1 gema para pincelar</li>
+        </ul>
+        <h3>Modo de Preparo</h3>
+        <ol>
+          <li>Misture farinha e manteiga até formar uma farofa.</li>
+          <li>Adicione ovo e forme uma massa. Reserve.</li>
+          <li>Refogue o frango com cebola, sal, pimenta e cheiro-verde.</li>
+          <li>Forre forminhas com a massa, recheie com frango e cubra com mais massa.</li>
+          <li>Pincele com gema e asse a 200°C por 30 minutos até dourar.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="recipe" data-type="frito">
+      <h2>Risoles de Presunto e Queijo</h2>
+      <div class="type">Tipo: Frito</div>
+      <button class="toggle-btn" aria-expanded="false" aria-controls="details3" onclick="toggleDetails(this)">Mostrar receita</button>
+      <div id="details3" class="details" role="region" aria-hidden="true">
+        <h3>Ingredientes</h3>
+        <ul>
+          <li>2 xícaras de leite</li>
+          <li>2 colheres de sopa de manteiga</li>
+          <li>2 xícaras de farinha de trigo</li>
+          <li>Sal a gosto</li>
+          <li>Recheio de presunto e queijo</li>
+          <li>Farinha de rosca para empanar</li>
+          <li>Óleo para fritar</li>
+        </ul>
+        <h3>Modo de Preparo</h3>
+        <ol>
+          <li>Ferva o leite com manteiga e sal.</li>
+          <li>Adicione a farinha até formar massa consistente.</li>
+          <li>Deixe esfriar, abra a massa, recheie, dobre e feche os risoles.</li>
+          <li>Empane e frite até dourar.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="recipe" data-type="frito">
+      <h2>Pastel de Carne</h2>
+      <div class="type">Tipo: Frito</div>
+      <button class="toggle-btn" aria-expanded="false" aria-controls="details4" onclick="toggleDetails(this)">Mostrar receita</button>
+      <div id="details4" class="details" role="region" aria-hidden="true">
+        <h3>Ingredientes</h3>
+        <ul>
+          <li>Massa pronta para pastel</li>
+          <li>300g de carne moída temperada</li>
+          <li>1 cebola pequena picada</li>
+          <li>Sal e pimenta a gosto</li>
+          <li>Óleo para fritura</li>
+        </ul>
+        <h3>Modo de Preparo</h3>
+        <ol>
+          <li>Recheie a massa com carne temperada e feche as bordas.</li>
+          <li>Frite em óleo quente até dourar e escorra em papel.</li>
+        </ol>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    &copy; Receitas de Salgados.
+  </footer>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const filterSelect = document.getElementById('filterSelect');
+  const recipesContainer = document.getElementById('recipesContainer');
+
+  function toggleDetails(button) {
+    const details = button.nextElementSibling;
+    const isHidden = details.style.display === 'none' || details.style.display === '';
+
+    if (isHidden) {
+      details.style.display = 'block';
+      button.textContent = 'Ocultar receita';
+      button.setAttribute('aria-expanded', 'true');
+      details.setAttribute('aria-hidden', 'false');
+    } else {
+      details.style.display = 'none';
+      button.textContent = 'Mostrar receita';
+      button.setAttribute('aria-expanded', 'false');
+      details.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function filterRecipes() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const filterValue = filterSelect.value;
+
+    const recipes = recipesContainer.querySelectorAll('article.recipe');
+
+    recipes.forEach(recipe => {
+      const title = recipe.querySelector('h2').textContent.toLowerCase();
+      const type = recipe.getAttribute('data-type');
+
+      const matchesSearch = title.includes(searchTerm);
+      const matchesFilter = filterValue === 'all' || filterValue === type;
+
+      if (matchesSearch && matchesFilter) {
+        recipe.style.display = 'flex';
+      } else {
+        recipe.style.display = 'none';
+      }
+    });
+  }
+
+  searchInput.addEventListener('input', filterRecipes);
+  filterSelect.addEventListener('change', filterRecipes);
+</script>
+</body>
+</html>
